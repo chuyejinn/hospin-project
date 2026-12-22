@@ -368,6 +368,42 @@ HOSPIN 백엔드는 총 **19개의 REST API**로 구성되어 있으며
 
 ---
 
+## 🔧 Local Setup
+
+비밀번호와 키는 코드에 넣지 않고 환경변수로 읽습니다.
+
+1. Java 17, Gradle, MySQL 8을 준비하고 데이터베이스를 만듭니다.
+
+   ```sql
+   CREATE DATABASE hospin_db CHARACTER SET utf8mb4;
+   ```
+
+2. 예시 파일을 복사한 뒤 `backend/.env`에 값을 채웁니다.
+
+   ```bash
+   cd backend
+   cp .env.example .env
+   ```
+
+   | 환경변수 | 설명 |
+   |------|-------------|
+   | `DB_URL` | MySQL 접속 주소 |
+   | `DB_USERNAME`, `DB_PASSWORD` | DB 계정 |
+   | `JWT_SECRET` | JWT 서명 키, 64바이트 이상 (`openssl rand -hex 64`) |
+   | `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD` | 처음 실행할 때 만드는 최고 관리자 계정 |
+   | `SUPER_ADMIN_USERNAME` | 최고 관리자 이름 (선택, 기본값 `superadmin`) |
+   | `API_SERVER_URL` | Swagger에 표시할 서버 주소 (선택, 기본값 `http://localhost:8080`) |
+
+3. `backend` 폴더에서 서버를 실행합니다. 테이블은 처음 실행할 때 만들어집니다.
+
+   ```bash
+   ./gradlew bootRun
+   ```
+
+   Swagger: http://localhost:8080/swagger-ui/index.html
+
+---
+
 ## 🧪 API Documentation (Swagger)
 
 Swagger UI를 통해 API 테스트가 가능합니다.

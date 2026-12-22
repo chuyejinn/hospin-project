@@ -2,22 +2,25 @@ package com.example.hospin.util;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
 
 @Component
 public class JwtUtil {
 
-    // ✅ HS512용 충분히 긴 키 (64바이트 이상)
-    private static final String SECRET_KEY = "***REMOVED***";
-
     // JWT 유효기간: 24시간
     private static final long EXPIRATION_TIME = 1000 * 60 * 60 * 24;
 
-    // ✅ 실제로 Key 객체를 생성해서 사용
-    private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+    private final Key key;
+
+    // ✅ 키는 환경변수 JWT_SECRET에서 읽음 (HS512라서 64바이트 이상)
+    public JwtUtil(@Value("${jwt.secret}") String secret) {
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    }
 
     // 토큰 생성
     public String generateToken(String email, String role) {
